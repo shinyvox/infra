@@ -1,0 +1,10 @@
+# The template for terraform.tfvars. scripts/make-tfvars.sh fills in the values
+# from AWS and writes the real file, which git ignores.
+
+management_account_id = "<shinyvox-management:id>"
+
+account_emails = {
+  production      = "<shinyvox-production:email>"
+  shared_services = "<shinyvox-shared-services:email>"
+  staging         = "<shinyvox-staging:email>"
+}

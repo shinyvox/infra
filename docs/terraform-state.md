@@ -5,8 +5,6 @@ summary: "Where Terraform state lives, how to create the state bucket, and how t
 
 # Terraform state
 
-(aspirational) The bucket has not been created yet. Until an operator does the [first apply](#create-the-bucket), no folder can use its state.
-
 Terraform state is in one S3 bucket, `shinyvox-terraform-state`, in the AWS Shared Services account, in London (`eu-west-2`). [`foundation/bootstrap/`](../foundation/bootstrap/) defines the bucket.
 
 - **One state for each folder.** The key is the folder's path, for example `foundation/github/terraform.tfstate`.
@@ -32,15 +30,17 @@ backend "s3" {
 
 ## Create the bucket
 
-An operator does this once, on the host, after the pull request is merged. Bootstrap keeps its own state in the bucket that it creates. Thus the first apply uses a temporary local state, which then moves to the bucket.
+This was done on 2026-12-18. Use these steps only if the bucket must be created again, for example in a new AWS account.
 
-Before you start, sign in to the Shared Services account with short-lived credentials. Do not use access keys. To check the account, run `aws sts get-caller-identity`.
+An operator does this on the host. Bootstrap keeps its own state in the bucket that it creates. Thus the first apply uses a temporary local state, which then moves to the bucket.
+
+Before you start, [sign in](run-terraform.md#sign-in) to the Shared Services account. Also sign in to the `shinyvox-management` profile: the script in step 1 needs it.
 
 1. Go to the folder, and set the account ID. Git ignores this file.
 
    ```bash
    cd foundation/bootstrap
-   echo 'shared_services_account_id = "{account ID}"' > terraform.tfvars
+   ../../scripts/make-tfvars.sh bootstrap
    ```
 
 2. Use a local state for now. Git ignores this file too.
@@ -76,8 +76,6 @@ Before you start, sign in to the Shared Services account with short-lived creden
    ```bash
    rm terraform.tfstate*
    ```
-
-Then open a pull request that removes the `(aspirational)` note from this page.
 
 ## Recover a state
 
