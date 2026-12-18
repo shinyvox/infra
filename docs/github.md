@@ -33,7 +33,7 @@ terraform fmt -check
 terraform validate
 ```
 
-An operator plans the change on the host. The plan reads the state from S3, so it needs a login to the AWS foundation account and a GitHub login:
+An operator plans the change on the host. The plan reads the state from S3, so it needs a login to the AWS Shared Services account and a GitHub login:
 
 ```bash
 terraform init
@@ -44,4 +44,4 @@ Until the first apply, the plan shows 2 to import.
 
 ## Apply a change
 
-An operator applies the change after its pull request is merged. The apply needs a login to the AWS foundation account, and a GitHub login with permission to administer the repos. Before the first apply, [create the state bucket](terraform-state.md#create-the-bucket).
+An operator applies the change after its pull request is merged. The apply needs a login to the AWS Shared Services account, and a GitHub login with permission to administer the repos. Before the first apply, [create the state bucket](terraform-state.md#create-the-bucket).

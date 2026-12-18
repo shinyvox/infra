@@ -3,7 +3,7 @@ provider "aws" {
   region = "eu-west-2"
 
   # Stops an apply in the wrong account, such as the management account.
-  allowed_account_ids = [var.foundation_account_id]
+  allowed_account_ids = [var.shared_services_account_id]
 
   default_tags {
     tags = {

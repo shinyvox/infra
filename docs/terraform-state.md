@@ -7,7 +7,7 @@ summary: "Where Terraform state lives, how to create the state bucket, and how t
 
 (aspirational) The bucket has not been created yet. Until an operator does the [first apply](#create-the-bucket), no folder can use its state.
 
-Terraform state is in one S3 bucket, `shinyvox-terraform-state`, in the AWS foundation account, in London (`eu-west-2`). [`foundation/bootstrap/`](../foundation/bootstrap/) defines the bucket.
+Terraform state is in one S3 bucket, `shinyvox-terraform-state`, in the AWS Shared Services account, in London (`eu-west-2`). [`foundation/bootstrap/`](../foundation/bootstrap/) defines the bucket.
 
 - **One state for each folder.** The key is the folder's path, for example `foundation/github/terraform.tfstate`.
 - **Locking.** Terraform puts a lock file beside the state (`use_lockfile`), so two runs cannot change it at the same time.
@@ -34,13 +34,13 @@ backend "s3" {
 
 An operator does this once, on the host, after the pull request is merged. Bootstrap keeps its own state in the bucket that it creates. Thus the first apply uses a temporary local state, which then moves to the bucket.
 
-Before you start, sign in to the foundation account with short-lived credentials. Do not use access keys. To check the account, run `aws sts get-caller-identity`.
+Before you start, sign in to the Shared Services account with short-lived credentials. Do not use access keys. To check the account, run `aws sts get-caller-identity`.
 
 1. Go to the folder, and set the account ID. Git ignores this file.
 
    ```bash
    cd foundation/bootstrap
-   echo 'foundation_account_id = "{account ID}"' > terraform.tfvars
+   echo 'shared_services_account_id = "{account ID}"' > terraform.tfvars
    ```
 
 2. Use a local state for now. Git ignores this file too.
