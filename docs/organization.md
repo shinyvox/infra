@@ -33,12 +33,16 @@ To give `operators` access to another account, add it to `operator_accounts` in 
 ## What is not in Terraform
 
 - **Users and group members.** This repo is public. Add them in the Identity Center console.
-- **Account IDs and email addresses.** Terraform looks them up.
+- **Account IDs and email addresses.** A script puts them in a file that git ignores: see [private-values.md](private-values.md).
 - **Turning on Identity Center.** AWS only allows this by hand.
 
 ## Plan and apply
 
-An operator does this on the host. This folder needs two profiles in `~/.aws/config`: `shinyvox-management` for the changes, and `shinyvox-shared-services` for the state. It ignores `AWS_PROFILE`. Sign in to both first.
+An operator does this on the host. This folder needs two profiles in `~/.aws/config`: `shinyvox-management` for the changes, and `shinyvox-shared-services` for the state. It ignores `AWS_PROFILE`.
+
+1. Sign in to both profiles.
+2. Run `scripts/make-tfvars.sh organization` from the root of the repo.
+3. In `foundation/organization/`, run `terraform init` and `terraform plan`.
 
 The first plan must show **9 to import, 1 to add, 0 to change, 0 to destroy**. The addition gives `operators` access to the management account. If the plan shows anything else, do not apply it.
 

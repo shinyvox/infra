@@ -3,4 +3,7 @@
 provider "aws" {
   profile = "shinyvox-management"
   region  = "eu-west-2"
+
+  # Stops an apply in the wrong account.
+  allowed_account_ids = [var.management_account_id]
 }

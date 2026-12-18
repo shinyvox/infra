@@ -4,8 +4,8 @@ locals {
 
   # The accounts that operators can administer.
   operator_accounts = {
-    management      = data.aws_organizations_organization.current.master_account_id
-    shared_services = aws_organizations_account.member["ShinyVox Shared Services"].id
+    management      = var.management_account_id
+    shared_services = aws_organizations_account.member["shared_services"].id
   }
 }
 

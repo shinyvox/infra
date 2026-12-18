@@ -1,24 +1,9 @@
 locals {
-  # The member accounts. The management account is not in this list: it owns the
-  # organization.
-  member_accounts = toset([
-    "ShinyVox Production",
-    "ShinyVox Shared Services",
-    "ShinyVox Staging",
-  ])
-
-  # This repo is public, so account IDs and email addresses are looked up.
-  accounts = { for account in data.aws_organizations_organization.current.accounts : account.name => account }
-}
-
-data "aws_caller_identity" "current" {}
-
-data "aws_organizations_organization" "current" {
-  lifecycle {
-    postcondition {
-      condition     = self.master_account_id == data.aws_caller_identity.current.account_id
-      error_message = "Sign in to the management account: the shinyvox-management profile uses a different one."
-    }
+  # The management account is not in this list: it owns the organization.
+  member_accounts = {
+    production      = "ShinyVox Production"
+    shared_services = "ShinyVox Shared Services"
+    staging         = "ShinyVox Staging"
   }
 }
 
@@ -41,8 +26,8 @@ resource "aws_organizations_organization" "main" {
 resource "aws_organizations_account" "member" {
   for_each = local.member_accounts
 
-  name  = each.key
-  email = local.accounts[each.key].email
+  name  = each.value
+  email = var.account_emails[each.key]
 
   lifecycle {
     prevent_destroy = true

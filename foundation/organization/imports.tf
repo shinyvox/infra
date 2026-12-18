@@ -1,6 +1,12 @@
 # Adopts what was created by hand. Delete this file after the first apply: the
 # lookups find things by name, so they would fail after a rename.
 
+locals {
+  account_ids = { for account in data.aws_organizations_organization.current.accounts : account.name => account.id }
+}
+
+data "aws_organizations_organization" "current" {}
+
 data "aws_identitystore_group" "operators" {
   identity_store_id = local.identity_store_id
 
@@ -25,7 +31,7 @@ import {
 import {
   for_each = local.member_accounts
   to       = aws_organizations_account.member[each.key]
-  id       = local.accounts[each.key].id
+  id       = local.account_ids[each.value]
 }
 
 import {
@@ -58,7 +64,7 @@ import {
   id = join(",", [
     data.aws_identitystore_group.operators.group_id,
     "GROUP",
-    local.accounts["ShinyVox Shared Services"].id,
+    local.account_ids["ShinyVox Shared Services"],
     "AWS_ACCOUNT",
     data.aws_ssoadmin_permission_set.administrator_access.arn,
     local.instance_arn,
