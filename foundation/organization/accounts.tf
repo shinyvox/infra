@@ -15,6 +15,9 @@ resource "aws_organizations_organization" "main" {
     "sso.amazonaws.com", # IAM Identity Center
   ]
 
+  # Allows guardrails on accounts. None are defined yet.
+  enabled_policy_types = ["SERVICE_CONTROL_POLICY"]
+
   lifecycle {
     prevent_destroy = true
   }

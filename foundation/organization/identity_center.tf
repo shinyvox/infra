@@ -17,6 +17,7 @@ data "aws_ssoadmin_instances" "current" {}
 resource "aws_identitystore_group" "operators" {
   identity_store_id = local.identity_store_id
   display_name      = "operators"
+  description       = "People who run the infrastructure"
 }
 
 resource "aws_ssoadmin_permission_set" "administrator_access" {
