@@ -2,7 +2,7 @@
 
 Org-wide infrastructure as code for [ShinyVox](https://github.com/shinyvox/shinyvox#readme).
 
-(aspirational) This repo holds only this seed so far. Nothing below is built yet.
+So far this repo defines the ruleset that protects `main`, in [`foundation/github/`](foundation/github/). (aspirational) Nothing else below is built yet.
 
 ## What this repo owns
 
@@ -18,4 +18,5 @@ Cross-cutting principles, terms, decisions and the issue tracker. Those are in t
 ## Where to start
 
 - To set up a machine and work on a branch, follow the hub's [getting started](https://github.com/shinyvox/shinyvox/blob/main/docs/getting-started.md).
+- To see how the Terraform is organised, read [docs/repo-layout.md](docs/repo-layout.md).
 - For this repo's docs, see [docs/index.md](docs/index.md).
