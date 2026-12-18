@@ -56,7 +56,7 @@ Before you start, sign in to the foundation account with short-lived credentials
    terraform apply
    ```
 
-   Bucket names are unique across all AWS accounts. If the name is taken, change it in `state_bucket.tf` and in every `backend` block.
+   Bucket names are unique across all AWS accounts. If the name is taken, change it in `main.tf` and in every `backend` block.
 
 4. Move the state to the bucket. Answer `yes` when Terraform asks to copy it.
 

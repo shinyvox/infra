@@ -40,7 +40,7 @@ Separate state limits mistakes. A change to staging cannot change production or 
 - Keep the folders in `envs/` thin. If you define a resource there, it probably belongs in a module.
 - Put IAM roles for people and CI in `foundation/`. Put a role that a workload runs as in the same module as the workload.
 - Create a folder only when there is something to put in it.
-- Name files by the [HashiCorp style guide](https://developer.hashicorp.com/terraform/language/style#file-names): `terraform.tf` for versions, `backend.tf` for the backend, `providers.tf` for providers and `variables.tf` for inputs. Name the other files after what they define, such as `rulesets.tf`.
+- Name files by the [HashiCorp style guide](https://developer.hashicorp.com/terraform/language/style#file-names): `terraform.tf` for versions, `backend.tf` for the backend, `providers.tf` for providers, `variables.tf` for inputs and `main.tf` for resources. When `main.tf` gets hard to navigate, split it into files named after what they define, such as `rulesets.tf`.
 
 ## Who applies changes
 

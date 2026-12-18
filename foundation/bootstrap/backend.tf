@@ -1,5 +1,5 @@
 terraform {
-  # This bucket is defined in state_bucket.tf. The first apply needs a
+  # This bucket is defined in main.tf. The first apply needs a
   # temporary local backend: see docs/terraform-state.md.
   backend "s3" {
     bucket       = "shinyvox-terraform-state"
