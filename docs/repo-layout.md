@@ -5,7 +5,7 @@ summary: "How the Terraform in this repo is organised: foundation, modules and e
 
 # Repo layout
 
-(aspirational) Only `foundation/bootstrap/` and `foundation/github/` exist, and bootstrap defines only the state bucket so far. The rest shows where things will go.
+(aspirational) Only the folders in `foundation/` exist. Bootstrap defines only the state bucket so far, and organization does not define budgets. The rest shows where things will go.
 
 ```
 foundation/        # exists once, shared by everything
