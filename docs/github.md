@@ -7,7 +7,7 @@ summary: "The GitHub settings defined in Terraform, and how to check and apply t
 
 Terraform in [`foundation/github/`](../foundation/github/) defines the GitHub settings of ShinyVox repos. So far it covers one thing: the ruleset on `main`.
 
-(aspirational) The config has not been applied yet. Its state will be in the [S3 state bucket](terraform-state.md), which does not exist yet. Nothing applies changes automatically. Repos, teams and team membership are not defined yet.
+(aspirational) The config has not been applied yet. Its state will be in the [S3 state bucket](terraform-state.md). Nothing applies changes automatically. Repos, teams and team membership are not defined yet.
 
 ## The `Protect main` ruleset
 
@@ -44,4 +44,4 @@ Until the first apply, the plan shows 2 to import.
 
 ## Apply a change
 
-An operator applies the change after its pull request is merged. The apply needs a login to the AWS Shared Services account, and a GitHub login with permission to administer the repos. Before the first apply, [create the state bucket](terraform-state.md#create-the-bucket).
+An operator applies the change after its pull request is merged. The apply needs a login to the AWS Shared Services account, and a GitHub login with permission to administer the repos. For the steps, see [run-terraform.md](run-terraform.md).
