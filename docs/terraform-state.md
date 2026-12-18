@@ -34,7 +34,7 @@ This was done on 2026-12-18. Use these steps only if the bucket must be created 
 
 An operator does this on the host. Bootstrap keeps its own state in the bucket that it creates. Thus the first apply uses a temporary local state, which then moves to the bucket.
 
-Before you start, [sign in](run-terraform.md#sign-in) to the Shared Services account.
+Before you start, [sign in](run-terraform.md#sign-in) to the Shared Services account. Also sign in to the `shinyvox-management` profile: the script in step 1 needs it.
 
 1. Go to the folder, and set the account ID. Git ignores this file.
 

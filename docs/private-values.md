@@ -20,9 +20,9 @@ An operator does this on the host, after signing in to the `shinyvox-management`
 scripts/make-tfvars.sh organization
 ```
 
-Do it on a new machine, in a new worktree, and when a value changes in AWS.
+Do it on a new machine, in a new worktree, and when a value changes in AWS. The script only works for folders in `foundation/`.
 
-The values come from AWS, so Terraform does not notice when someone changes one there and you make the file again.
+The script accepts whatever AWS has. If someone changes an account's email address in AWS, the next file contains the new address, and Terraform gives no warning.
 
 ## Where to put a value
 
