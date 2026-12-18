@@ -19,7 +19,7 @@ This repo is public. Never commit account IDs, email addresses or `terraform.tfv
    tfenv use {version}
    ```
 
-2. Add this to `~/.aws/config`. The access portal URL is on the dashboard of IAM Identity Center, in the AWS management account. The account ID is in the access portal.
+2. Add this to `~/.aws/config`. The access portal URL is on the dashboard of IAM Identity Center, in the AWS management account. The account IDs are in the access portal.
 
    ```ini
    [sso-session shinyvox]
@@ -32,13 +32,17 @@ This repo is public. Never commit account IDs, email addresses or `terraform.tfv
    sso_account_id = {Shared Services account ID}
    sso_role_name = AdministratorAccess
    region = eu-west-2
+
+   [profile shinyvox-management]
+   sso_session = shinyvox
+   sso_account_id = {Management account ID}
+   sso_role_name = AdministratorAccess
+   region = eu-west-2
    ```
 
-Use this profile, not `aws login` with a profile that switches role. Terraform cannot use that combination ([known bug](https://github.com/aws/aws-sdk-go-v2/issues/3446)).
+Use these profiles, not `aws login` with a profile that switches role. Terraform cannot use that combination ([known bug](https://github.com/aws/aws-sdk-go-v2/issues/3446)).
 
 ## Sign in
-
-Do this in each new terminal:
 
 ```bash
 export AWS_PROFILE=shinyvox-shared-services
@@ -46,11 +50,11 @@ aws sso login
 aws sts get-caller-identity
 ```
 
-The last command must show the Shared Services account. If a later command says that the session or token expired, run `aws sso login` again.
+The last command must show the Shared Services account. One login is enough for both profiles and every terminal. Do the `export` in each new terminal. If a later command says that the session or token expired, run `aws sso login` again.
 
 ## Set the inputs of a folder
 
-Some folders need a `terraform.tfvars` with private values. Git ignores this file, so make it on a new machine or in a new worktree. Sign in to the `shinyvox-management` profile, then run this from the root of the repo:
+Some folders need a `terraform.tfvars` with private values. Git ignores this file, so make it on a new machine or in a new worktree. After you sign in, run this from the root of the repo:
 
 ```bash
 scripts/make-tfvars.sh bootstrap
@@ -69,17 +73,20 @@ scripts/make-tfvars.sh bootstrap
    ```
 
 2. Merge the pull request.
-3. Apply from an up-to-date `main`. Read the plan again before you answer `yes`.
+3. Apply from the main checkout of this repo, not from the branch's folder. If the folder needs a `terraform.tfvars`, make it there too. Read the plan again before you answer `yes`.
 
    ```bash
+   cd {org folder}/infra
    git pull
+   scripts/make-tfvars.sh {folder}    # only if the folder needs it
+   cd foundation/{folder}
    terraform init
    terraform apply
    ```
 
 4. Run `terraform plan` again. It must show no changes.
 
-Some folders need more than one login: see [change-foundation.md](change-foundation.md#what-each-folder-needs).
+For what each folder needs, see [change-foundation.md](change-foundation.md#what-each-folder-needs).
 
 ## If something goes wrong
 
