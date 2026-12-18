@@ -40,10 +40,11 @@ Separate state limits mistakes. A change to staging cannot change production or 
 - Keep the folders in `envs/` thin. If you define a resource there, it probably belongs in a module.
 - Put IAM roles for people and CI in `foundation/`. Put a role that a workload runs as in the same module as the workload.
 - Create a folder only when there is something to put in it.
+- Give each folder that Terraform runs in a short `README.md`: what it defines, who applies it, and a link to the detail in `docs/`.
 - Name files by the [HashiCorp style guide](https://developer.hashicorp.com/terraform/language/style#file-names): `terraform.tf` for versions, `backend.tf` for the backend, `providers.tf` for providers and `variables.tf` for inputs.
 - In `foundation/`, put resources in files named after what they define, such as `rulesets.tf`. Keep an empty `main.tf`, because the standard module structure expects one. In `envs/`, put the module calls in `main.tf`.
 
 ## Who applies changes
 
-- **`foundation/`:** an operator applies it from the host. CI does not manage its own permissions.
+- **`foundation/`:** an operator applies it by hand, always. CI does not manage its own permissions. See [change-foundation.md](change-foundation.md).
 - **`envs/`:** (aspirational) CodeBuild applies it after the pull request is merged.
