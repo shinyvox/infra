@@ -7,7 +7,9 @@ summary: "The GitHub settings defined in Terraform, and how to check and apply t
 
 Terraform in [`foundation/github/`](../foundation/github/) defines the GitHub settings of ShinyVox repos. So far it covers one thing: the ruleset on `main`.
 
-(aspirational) The config has not been applied yet. Its state will be in the [S3 state bucket](terraform-state.md). Nothing applies changes automatically. Repos, teams and team membership are not defined yet.
+An operator applies it by hand: see [change-foundation.md](change-foundation.md). Its state is in the [S3 state bucket](terraform-state.md).
+
+(aspirational) Repos, teams and team membership are not defined yet.
 
 ## The `Protect main` ruleset
 
@@ -18,7 +20,7 @@ Terraform in [`foundation/github/`](../foundation/github/) defines the GitHub se
 - Nobody can bypass these rules, including admins.
 - No approval is required. GitHub does not let authors approve their own pull requests, so a required approval would block a sole operator.
 
-The rulesets were created by hand. `import` blocks adopt them, so Terraform does not create duplicates.
+The rulesets were created by hand, and imported on 2026-12-18. The `import` blocks stay: they can rebuild lost state.
 
 The live rulesets also have `require_extra_approval_for_unattributed_changes` turned on. Version 6.13.0 of the GitHub provider does not support this setting, so Terraform cannot show or manage it. After an apply that changes a ruleset, check the setting on GitHub.
 
@@ -40,7 +42,7 @@ terraform init
 terraform plan
 ```
 
-Until the first apply, the plan shows 2 to import.
+If nothing has changed, the plan shows no changes.
 
 ## Apply a change
 
