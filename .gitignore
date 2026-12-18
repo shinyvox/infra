@@ -5,3 +5,6 @@
 *.tfvars
 *.tfplan
 crash*.log
+
+# Temporary local settings, such as the local backend for the first bootstrap
+*_override.tf

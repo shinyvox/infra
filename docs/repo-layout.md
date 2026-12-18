@@ -5,7 +5,7 @@ summary: "How the Terraform in this repo is organised: foundation, modules and e
 
 # Repo layout
 
-(aspirational) Only `foundation/github/` exists. The rest shows where things will go.
+(aspirational) Only `foundation/bootstrap/` and `foundation/github/` exist, and bootstrap defines only the state bucket so far. The rest shows where things will go.
 
 ```
 foundation/        # exists once, shared by everything
@@ -26,7 +26,7 @@ envs/              # one folder for each environment
 | `modules/` | Reusable definitions of what an environment contains. | None |
 | `envs/` | The real environments. Each one calls the modules with its own values. | One for each folder |
 
-Separate state limits mistakes. A change to staging cannot change production or GitHub.
+Separate state limits mistakes. A change to staging cannot change production or GitHub. Every state is in one S3 bucket: see [terraform-state.md](terraform-state.md).
 
 ## Where to put a change
 
@@ -40,6 +40,8 @@ Separate state limits mistakes. A change to staging cannot change production or 
 - Keep the folders in `envs/` thin. If you define a resource there, it probably belongs in a module.
 - Put IAM roles for people and CI in `foundation/`. Put a role that a workload runs as in the same module as the workload.
 - Create a folder only when there is something to put in it.
+- Name files by the [HashiCorp style guide](https://developer.hashicorp.com/terraform/language/style#file-names): `terraform.tf` for versions, `backend.tf` for the backend, `providers.tf` for providers and `variables.tf` for inputs.
+- In `foundation/`, put resources in files named after what they define, such as `rulesets.tf`. Keep an empty `main.tf`, because the standard module structure expects one. In `envs/`, put the module calls in `main.tf`.
 
 ## Who applies changes
 
