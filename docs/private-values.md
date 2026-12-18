@@ -9,7 +9,8 @@ This repo is public, and everything in git stays public. Some Terraform needs va
 
 1. **The code declares the value.** `variables.tf` has the name, a description and a validation.
 2. **A script gets the value.** [`scripts/make-tfvars.sh`](../scripts/make-tfvars.sh) reads it from AWS and writes `terraform.tfvars`.
-3. **Git ignores the result.** You can delete the file and make it again at any time.
+3. **An example shows the shape.** Each folder has a `terraform.tfvars.example` with made-up values, so a reader can see what the script writes.
+4. **Git ignores the real file.** You can delete the file and make it again at any time.
 
 ## Make the file
 
@@ -35,3 +36,4 @@ The values come from AWS, so Terraform does not notice when someone changes one 
 
 1. Add the variable to the folder's `variables.tf`.
 2. Add the lookup to `scripts/make-tfvars.sh`.
+3. Add a made-up value to the folder's `terraform.tfvars.example`.

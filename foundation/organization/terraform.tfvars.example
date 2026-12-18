@@ -1,0 +1,10 @@
+# The shape of terraform.tfvars, with made-up values. Do not edit a copy by hand:
+# scripts/make-tfvars.sh writes the real file, which git ignores.
+
+management_account_id = "222222222222"
+
+account_emails = {
+  production      = "production@example.com"
+  shared_services = "shared-services@example.com"
+  staging         = "staging@example.com"
+}
