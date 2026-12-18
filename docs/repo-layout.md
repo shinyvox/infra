@@ -23,7 +23,7 @@ envs/              # one folder for each environment
 | Part | What it holds | State |
 |---|---|---|
 | `foundation/` | Things that exist once. The environments depend on them. The foundation is not an environment. | One for each folder |
-| `modules/` | Reusable definitions of what an environment contains. | None |
+| `modules/` | Reusable definitions, mostly of what an environment contains. | None |
 | `envs/` | The real environments. Each one calls the modules with its own values. | One for each folder |
 
 Separate state limits mistakes. A change to staging cannot change production or GitHub. Every state is in one S3 bucket: see [terraform-state.md](terraform-state.md).
@@ -42,7 +42,7 @@ Separate state limits mistakes. A change to staging cannot change production or 
 - Create a folder only when there is something to put in it.
 - Give each folder that Terraform runs in a short `README.md`: what it defines, who applies it, and a link to the detail in `docs/`.
 - Name files by the [HashiCorp style guide](https://developer.hashicorp.com/terraform/language/style#file-names): `terraform.tf` for versions, `backend.tf` for the backend, `providers.tf` for providers and `variables.tf` for inputs.
-- In `foundation/`, put resources in files named after what they define, such as `rulesets.tf`. Keep an empty `main.tf`, because the standard module structure expects one. In `envs/`, put the module calls in `main.tf`.
+- In `foundation/`, put resources in files named after what they define, such as `rulesets.tf`. `main.tf` has only the `applied_by_hand` check. In `envs/`, put the module calls in `main.tf`.
 
 ## Who applies changes
 

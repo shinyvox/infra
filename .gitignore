@@ -8,3 +8,6 @@ crash*.log
 
 # Temporary local settings, such as the local backend for the first bootstrap
 *_override.tf
+
+# The module has no lock file: the folder that calls it has one
+modules/**/.terraform.lock.hcl

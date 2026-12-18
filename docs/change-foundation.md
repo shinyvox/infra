@@ -9,6 +9,8 @@ summary: "The folders that an operator applies by hand, why, and how to make com
 
 This is on purpose. These folders decide who can get into each AWS account, what protects `main`, and (aspirational) what CI may do. A CI role that could apply them could give itself access to everything, including production. They also change rarely, so automation would save little time.
 
+Each folder includes the [`applied_by_hand`](../modules/applied_by_hand/) module. It stops the plan unless a person with admin access runs it. It prevents mistakes, not attacks: the real protection is that CI roles get no permission here.
+
 ## What each folder needs
 
 | Folder | What it changes | Sign in to | Make `terraform.tfvars` |
