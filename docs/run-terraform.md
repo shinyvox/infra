@@ -50,7 +50,7 @@ The last command must show the Shared Services account. If a later command says 
 
 ## Set the inputs of a folder
 
-Some folders need a `terraform.tfvars` with private values. Git ignores this file, so make it on a new machine or in a new worktree. After you sign in, run this from the root of the repo:
+Some folders need a `terraform.tfvars` with private values. Git ignores this file, so make it on a new machine or in a new worktree. Sign in to the `shinyvox-management` profile, then run this from the root of the repo:
 
 ```bash
 scripts/make-tfvars.sh bootstrap

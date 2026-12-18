@@ -17,6 +17,8 @@ This is on purpose. These folders decide who can get into each AWS account, what
 | `foundation/github/` | Rules on GitHub repos | `shinyvox-shared-services`, and GitHub (`gh auth login`) | Not needed |
 | `foundation/organization/` | AWS accounts, and who can sign in to them | `shinyvox-management` and `shinyvox-shared-services` | `scripts/make-tfvars.sh organization` |
 
+To make `terraform.tfvars`, sign in to `shinyvox-management`, for both folders.
+
 ## Steps for every change
 
 1. Change the code on a branch, and open a pull request.
@@ -41,7 +43,7 @@ For the commands, see [run-terraform.md](run-terraform.md).
 - **Add an AWS account:**
   1. Create it in the AWS Organizations console.
   2. Add its name to `member_accounts` in [`accounts.tf`](../foundation/organization/accounts.tf).
-  3. Add its email address to the validation in `variables.tf` and to `scripts/make-tfvars.sh`.
+  3. Add its email address to the validation in `variables.tf` and to `terraform.tfvars.example`.
   4. Add an `import` block for it. The plan must show 1 to import, and no account to add.
 
 ### Bootstrap

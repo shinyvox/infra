@@ -8,13 +8,13 @@ summary: "How this public repo uses private values, such as account IDs, without
 This repo is public, and everything in git stays public. Some Terraform needs values that we do not publish, such as account IDs and email addresses. The hub has the [rule for every repo](https://github.com/shinyvox/shinyvox/blob/main/docs/conventions.md#work-in-public). This page shows how it works for Terraform.
 
 1. **The code declares the value.** `variables.tf` has the name, a description and a validation.
-2. **A script gets the value.** [`scripts/make-tfvars.sh`](../scripts/make-tfvars.sh) reads it from AWS and writes `terraform.tfvars`.
-3. **An example shows the shape.** Each folder has a `terraform.tfvars.example` with made-up values, so a reader can see what the script writes.
+2. **A template shows the shape.** `terraform.tfvars.example` has a marker for each private value, for example `<shinyvox-staging:email>`.
+3. **A script fills in the template.** [`scripts/make-tfvars.sh`](../scripts/make-tfvars.sh) gets each value from AWS and writes `terraform.tfvars`.
 4. **Git ignores the real file.** You can delete the file and make it again at any time.
 
 ## Make the file
 
-An operator does this on the host, after signing in to AWS:
+An operator does this on the host, after signing in to the `shinyvox-management` profile:
 
 ```bash
 scripts/make-tfvars.sh organization
@@ -35,5 +35,4 @@ The values come from AWS, so Terraform does not notice when someone changes one 
 ## Add a private value
 
 1. Add the variable to the folder's `variables.tf`.
-2. Add the lookup to `scripts/make-tfvars.sh`.
-3. Add a made-up value to the folder's `terraform.tfvars.example`.
+2. Add it to the folder's `terraform.tfvars.example`, with a marker. For a value that is not an account ID or email address, first add a new marker to the script.
