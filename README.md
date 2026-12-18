@@ -2,7 +2,7 @@
 
 Org-wide infrastructure as code for [ShinyVox](https://github.com/shinyvox/shinyvox#readme).
 
-So far this repo defines the ruleset that protects `main`, in [`foundation/github/`](foundation/github/). (aspirational) Nothing else below is built yet.
+So far this repo defines the ruleset that protects `main`, in [`foundation/github/`](foundation/github/), and the S3 bucket for Terraform state, in [`foundation/bootstrap/`](foundation/bootstrap/). (aspirational) Neither has been applied, and nothing else below is built yet.
 
 ## What this repo owns
 
@@ -10,6 +10,7 @@ So far this repo defines the ruleset that protects `main`, in [`foundation/githu
 - The agent registry and runbooks.
 - How review policy is enforced on GitHub.
 - Infra CI.
+- Terraform state.
 
 ## What it doesn't own
 

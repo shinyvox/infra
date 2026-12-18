@@ -5,7 +5,7 @@ summary: "How the Terraform in this repo is organised: foundation, modules and e
 
 # Repo layout
 
-(aspirational) Only `foundation/github/` exists. The rest shows where things will go.
+(aspirational) Only `foundation/bootstrap/` and `foundation/github/` exist, and bootstrap defines only the state bucket so far. The rest shows where things will go.
 
 ```
 foundation/        # exists once, shared by everything
@@ -26,7 +26,7 @@ envs/              # one folder for each environment
 | `modules/` | Reusable definitions of what an environment contains. | None |
 | `envs/` | The real environments. Each one calls the modules with its own values. | One for each folder |
 
-Separate state limits mistakes. A change to staging cannot change production or GitHub.
+Separate state limits mistakes. A change to staging cannot change production or GitHub. Every state is in one S3 bucket: see [terraform-state.md](terraform-state.md).
 
 ## Where to put a change
 
